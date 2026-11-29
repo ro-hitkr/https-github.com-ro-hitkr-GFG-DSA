@@ -1,25 +1,24 @@
 class Solution {
     public int maxWater(int arr[]) {
- int maxwate = 0;
- int left = 0;
- int right = arr.length-1;
-
- while(left<right){
-     int h = (arr[left] < arr[right]) ? arr[left] : arr[right];
-     int width = right - left;
-     int currwater = h * width;
-
-     if(currwater > maxwate){
-         maxwate = currwater;
-     }
-
-     if(arr[left] < arr[right]){
-         left++;
-     }else
-     {
-         right--;
-     }
- }
- return maxwate;
-}
+        // Code Here
+        int left = 0;
+        int right = arr.length-1;
+        int ans = 0;
+        while(left<right){
+            int h = Math.min(arr[left], arr[right]);
+            int wid = right - left;
+            int currwater = h * wid;
+            
+            if(currwater > ans){
+                ans = currwater;
+            }
+            
+            if(arr[left]<arr[right]){
+                left++;
+            }else{
+                right--;
+            }
+        }
+        return ans;
+    }
 }
