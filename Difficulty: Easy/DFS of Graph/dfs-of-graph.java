@@ -1,25 +1,26 @@
 class Solution {
     public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
         // code here
-      ArrayList<Integer> ans = new ArrayList<>();
+        ArrayList<Integer> ans = new ArrayList<>();
         
         int n = adj.size();
         
-        boolean visit[] = new boolean[n];
+        boolean vist[] = new boolean[n];
         
-        dfss(0,adj,visit,ans);
+        dfss(0,adj,vist,ans);
         return ans;
         
     }
-    private void dfss(int curr,ArrayList<ArrayList<Integer>> adj, boolean[] visit,  ArrayList<Integer> ans){
-        visit[curr] = true;
+    private static void dfss(int curr,ArrayList<ArrayList<Integer>> adj, boolean vist[], ArrayList<Integer> ans){
+        
+        vist[curr] = true;
         ans.add(curr);
         
-        for(int i=0;i<adj.get(curr).size();i++){
-            int neigh = adj.get(curr).get(i);
-            if(!visit[neigh]){
-                dfss(neigh,adj,visit,ans);
-            }
-        }
+      for(int i=0;i<adj.get(curr).size();i++){
+          int neigh = adj.get(curr).get(i);
+          if(!vist[neigh]){
+              dfss(neigh,adj,vist,ans);
+          }
+      }
     }
 }
