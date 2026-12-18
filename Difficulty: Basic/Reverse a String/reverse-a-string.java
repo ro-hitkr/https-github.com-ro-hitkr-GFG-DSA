@@ -1,19 +1,11 @@
 class Solution {
     public static String reverseString(String s) {
-         StringBuilder result = new StringBuilder();
         // code here
-        char[] ch = s.toCharArray();
-       int left = 0;
-       int right = s.length()-1;
-       
-       while(left<right){
-           char temp = ch[left];
-           ch[left] = ch[right];
-           ch[right] = temp;
-           left++;
-           right--;
-       }
-       return new String(ch);
-       
+        StringBuilder sb = new StringBuilder();
+    for(int i=s.length()-1;i>=0;i--){
+        char ch = s.charAt(i);
+       sb.append(ch);
+    }
+    return sb.toString();
     }
 }
