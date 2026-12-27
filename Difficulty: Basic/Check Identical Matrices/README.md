@@ -1,0 +1,5 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/identical-matrices1042/1?source=explore">Check Identical Matrices</a></h2><h3>Difficulty Level : Difficulty: Basic</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given two square matrices <strong>mat1[][] </strong>and <strong>mat2[][]</strong>, determine whether the matrices are identical or not.</span></p><p><span style="font-size: 18px;"><strong>Examples:</strong></span></p><pre><span style="font-size: 18px;"><strong>Input: </strong>mat1[][] = [[1, 2], [3, 4]], mat2[][] = [[1, 2], [3, 4]]
+<strong>Output: </strong>true
+<strong>Explanation: </strong>Both the matrices are identical, so the answer is 1.</span></pre><pre><span style="font-size: 18px;"><strong>Input: </strong>mat1[][] = [[1, 2], [3, 4], mat2[][] = [[1, 2], [3, 2]]
+<strong>Output: </strong>false
+<strong>Explanation: </strong>Both the matrices are not identical, So, answer is 0.</span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Matrix</code>&nbsp;
