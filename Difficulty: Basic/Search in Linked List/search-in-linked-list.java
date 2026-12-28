@@ -10,16 +10,18 @@ class Node {
 }*/
 
 class Solution {
+    public boolean helper(Node head, int x){
+        if(head == null){
+            return false;
+        }
+        if(head.data == x){
+            return true;
+        }
+        return helper(head.next, x);
+      
+    }
     public boolean searchKey(Node head, int key) {
         // Code here
-        Node curr = head;
-        while(curr!=null){
-            
-            if(curr.data == key){
-                return true;
-            }
-            curr=curr.next;
-        }
-        return false;
+     return helper(head, key);
     }
 }
