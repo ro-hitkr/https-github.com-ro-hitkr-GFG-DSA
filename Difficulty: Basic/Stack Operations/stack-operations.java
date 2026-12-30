@@ -1,49 +1,43 @@
-class myStack {
+class MyStack {
     // Define your stack
-    private int data[];
-    private int top;
-    private int capacity;
-    public myStack(){
-        this.capacity = 1000;
-        this.top = -1;
-        this.data = new int[capacity];
+    private ArrayList<Integer> stack;
+    
+    public MyStack(){
+        stack = new ArrayList<>();
     }
 
     public void push(int x) {
-        // insert x into stack
-        if(top == capacity-1){
-            System.out.println("The Stack is overflow");
-            return;
-        }
-        data[++top] = x;
+        // code here
+        stack.add(x);
         
     }
 
     public void pop() {
-        // remove top ele from stack
-        if(isEmpty()){
-            System.out.println("Stack underflow");
-            return;
+
+        if(!stack.isEmpty()){
+            stack.remove(stack.size()-1);
         }
-       top--;
     }
 
+        
     public int peek() {
-        // return top of stack
-        if(isEmpty()){
-            System.out.println("Stack is empty");
+        // code here
+        if(stack.isEmpty()){
             return -1;
         }
-     return data[top];   
+        return stack.get(stack.size()-1);
     }
+        
 
     public int getSize() {
-        // return current size of stack
-        return top+1;
+        // code here
+        
+        return stack.size();
+        
     }
 
     public boolean isEmpty() {
-        // check whether stack is empty
-        return top==-1;
+        // code here
+    return stack.isEmpty();
     }
 }
