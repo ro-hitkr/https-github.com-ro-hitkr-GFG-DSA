@@ -1,25 +1,33 @@
 class Solution {
     public boolean isBalanced(String s) {
         // code here
-        Stack<Character> s2 = new Stack<>();
+      
+        Stack<Character> st = new Stack<>();
         for(int i=0;i<s.length();i++){
-            char ch = s.charAt(i);
-            if(ch == '(' || ch== '{' || ch=='['){
-                s2.push(ch);
+            char c = s.charAt(i);
+            if(c == '[' || c == '{' || c == '('){
+                st.push(c);
             }else{
-                if(s2.isEmpty()){
+                if(st.size() == 0){
                     return false;
                 }
-                if((s2.peek() == '(' && ch == ')')||
-                (s2.peek() == '{' && ch == '}')||
-                (s2.peek() == '[' && ch == ']')){
-                    s2.pop();
+                char top = st.peek();
+                if(same(c,top)){
+                    st.pop();
                 }else{
                     return false;
                 }
             }
             
         }
-        return s2.isEmpty();
-    }
+        return st.size() == 0;
+        
+        
+            }
+            static boolean same(char c, char b){
+                if(c == ')' && b == '(') return true;
+                if(c == '}' && b == '{') return true;
+                if(c == ']' && b == '[') return true;
+                return false;
+            }
 }
