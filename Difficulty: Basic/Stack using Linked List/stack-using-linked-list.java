@@ -10,17 +10,16 @@ class Node {
 }*/
 
 class myStack {
+    public static Node head;
+    public static Node tail;
 
-  
+
+    public myStack() {
         // Initialize your data members
-        Node head;
-            int count;
+        head = null;
+        tail = null;
+    }
 
-            public myStack() {
-                head = null;
-                count = 0;
-            }
-    
     public boolean isEmpty() {
         // check if the stack is empty
         return head == null;
@@ -29,9 +28,12 @@ class myStack {
     public void push(int x) {
         // Adds an element x at the rear of the stack.
         Node newNode = new Node(x);
+        if(isEmpty()){
+            head = tail = newNode;
+            return;            
+        }
         newNode.next = head;
         head = newNode;
-        count++;
     }
 
     public void pop() {
@@ -39,9 +41,8 @@ class myStack {
         if(isEmpty()){
             return;
         }
+        int top = head.data;
         head = head.next;
-        count--;
-        
     }
 
     public int peek() {
@@ -55,6 +56,15 @@ class myStack {
 
     public int size() {
         // Returns the current size of the stack.
+        if(isEmpty()){
+            return 0;
+        }
+        Node temp = head;
+        int count = 0;
+        while(temp!=null){
+            count++;
+            temp = temp.next;
+        }
         return count;
     }
 }
