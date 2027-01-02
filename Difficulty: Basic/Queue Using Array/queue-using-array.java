@@ -1,64 +1,51 @@
-class myQueue {
- int arr[];
- int size;
- int rear;
+class MyQueue {
+    private int front = 0;
+    private int rear = -1;
+    private int[] arr;
+    private int size=0;
 
-    // Constructor
-    public myQueue(int n) {
-        // Define Data Structures
+    public MyQueue(int n) {
         arr = new int[n];
-        size = n;
-        rear = -1;
     }
 
     public boolean isEmpty() {
-        // Check if queue is empty
-        return rear == -1;
+        return size == 0;
     }
 
     public boolean isFull() {
-        // Check if queue is full
-        return rear == size -1;
+        return size == arr.length;
     }
 
     public void enqueue(int x) {
-        // Enqueue
-        if(isFull()){
-
-            return;
+        if (isFull()) {
+            return; // Queue overflow
         }
-        rear = rear+1;
-        arr[rear] = x;
+       rear = (rear+1) % arr.length;
+       arr[rear] = x;
+       size++;
     }
 
     public void dequeue() {
-        // Dequeue
-        if(isEmpty()){
-            
-            return;
-          
+        if (isEmpty()) {
+            return; // Queue underflow
         }
-        int front = arr[0];
-        for(int i=0;i<rear;i++){
-            arr[i] = arr[i+1];
-        }
-        rear = rear - 1;
-        
+       front = (front+1)%arr.length;
+       size--;
+       if(size == 0){
+           front = 0;
+           rear = -1;
+       }
     }
 
     public int getFront() {
-        // Get front element
-        if(isEmpty()){
-           
+        if (isEmpty()) {
             return -1;
         }
-        return arr[0];
+        return arr[front];
     }
 
     public int getRear() {
-        // Get last element
-        if(isEmpty()){
-            
+        if (isEmpty()) {
             return -1;
         }
         return arr[rear];
